@@ -14,7 +14,7 @@ dev: ## Run the FastAPI development server with auto-reload
 migrate: ## Apply pending Alembic database migrations
 	uv run alembic upgrade head
 
-test: ## Run the pytest test suite
+test: ## Run the pytests suite
 	uv run pytest
 
 lint: ## Check linting and code formatting with Ruff
