@@ -18,6 +18,8 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 # Set SQLModel metadata for autogenerate
+# Check applied migration version in PostgreSQL:
+# SELECT * FROM public.alembic_version ORDER BY version_num ASC;
 target_metadata = SQLModel.metadata
 
 # Use database URL from settings if not explicitly provided or default placeholder

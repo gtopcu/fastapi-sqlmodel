@@ -49,6 +49,7 @@ fastapi-sqlmodel/
 ├── .env.example          # Template environment configuration
 ├── .python-version       # Python version specification (3.14)
 ├── Dockerfile            # Container build specification with Python 3.14 & uv
+├── Makefile              # Common tasks (dev, run, test, lint, migrate, FastAPI Cloud)
 ├── pyproject.toml        # uv project metadata and dependencies
 ├── ruff.toml             # Ruff linter and formatter configuration
 ├── README.md             # Project documentation
@@ -57,8 +58,7 @@ fastapi-sqlmodel/
 │   ├── env.py
 │   ├── script.py.mako
 │   └── versions/
-│       ├── 1f90392a7dd7_initial_migration.py
-│       └── 9c04b43e1623_add_updated_column_to_companies_and_.py
+│       └── 31a70db3257a_initial_migration.py
 ├── app/
 │   ├── __init__.py
 │   ├── config.py         # pydantic-settings configuration
@@ -137,7 +137,7 @@ docker run -d \
 
 ### 4. Run Database Migrations
 
-Apply database migrations using Alembic:
+Apply database migrations using Alembic (or `make migrate`):
 
 ```bash
 uv run alembic upgrade head
@@ -147,6 +147,17 @@ To create a new migration revision after modifying models:
 
 ```bash
 uv run alembic revision --autogenerate -m "Add new columns"
+```
+
+To check the currently applied Alembic migration version via CLI or directly in PostgreSQL:
+
+```bash
+uv run alembic current
+```
+
+```sql
+SELECT * FROM public.alembic_version
+ORDER BY version_num ASC;
 ```
 
 ### 5. Start the FastAPI Development Server
